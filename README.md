@@ -105,7 +105,7 @@ the script does, so a later teardown can find them.
 Installs Python, nginx and unattended upgrades, builds a virtual environment in
 `/opt/webapp`, installs Flask, writes the app, configures nginx to proxy port 80
 to 8080, registers a systemd unit running as `www-data`, and enables UFW with
-only 22, 80 and 443 allowed. The whole run logs to `/var/log/setup.log`.
+only 22 and 80 allowed. The whole run logs to `/var/log/setup.log`.
 
 ### Checking on a slow start
 
@@ -115,6 +115,15 @@ aws ec2 get-console-output --instance-ids <id> --region us-east-1 --output text 
 
 That shows the cloud init log, which is the fastest way to see whether the
 startup script failed and why.
+
+### Rehearsing the scripts without launching anything
+
+Both scripts pick up `aws` from `PATH`, so a stub that logs its arguments and
+prints canned responses lets you run them end to end for free. That is how the
+two scripts here were checked before the real deployment: the stub recorded the
+exact calls, `deploy.sh` wrote a correct `instance-info.txt`, and `cleanup.sh`
+read it back, confirmed the parsed IDs and removed its local files. Nothing
+reached AWS.
 
 ## Cost
 
