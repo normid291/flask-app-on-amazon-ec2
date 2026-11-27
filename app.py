@@ -67,7 +67,7 @@ PAGE = """<!DOCTYPE html>
 <title>EC2 status</title>
 <style>
   :root { color-scheme: light; }
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;

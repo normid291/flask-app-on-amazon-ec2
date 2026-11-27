@@ -7,6 +7,12 @@ allows the ports it needs.
 Built as Project 2 of an AWS engineering series, where the brief was a hardened
 Linux server on EC2.
 
+![The status page served from the instance](docs/screenshots/status-page.png)
+
+A working copy runs at <http://100.53.191.220>. That address is temporary, it is
+a single instance with no Elastic IP, and the link stops working when the
+instance is torn down.
+
 ## What it does
 
 The app reports what the host is doing: hostname, instance id, availability
@@ -48,6 +54,8 @@ Nothing listens on 443. The site is plain HTTP, and the security group says so.
 ├── user-data.sh      Ubuntu startup script, pastes into the console or runs via deploy.sh
 ├── deploy.sh         Creates the key pair, security group and instance
 ├── cleanup.sh        Terminates everything behind a confirmation gate
+├── docs/
+│   └── screenshots/  The status page as served from the instance
 └── README.md
 ```
 

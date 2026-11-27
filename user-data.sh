@@ -71,6 +71,8 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>EC2 status</title>
 <style>
+  :root { color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center;
          padding: 2rem 1rem; font-family: system-ui, sans-serif;
          background: #0f1729; color: #e8eefc; }
