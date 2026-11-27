@@ -9,9 +9,11 @@ Linux server on EC2.
 
 ![The status page served from the instance](docs/screenshots/status-page.png)
 
-A working copy runs at <http://100.53.191.220>. That address is temporary, it is
-a single instance with no Elastic IP, and the link stops working when the
-instance is torn down.
+The screenshot above is from a live deployment on 27 November 2026, which ran
+at `http://100.53.191.220` for about 40 minutes and was then torn down with
+`./cleanup.sh`. The address no longer responds, and the instance, security
+group, key pair and volume are gone from the account. The screenshot is the
+record of it working.
 
 ## What it does
 
@@ -148,6 +150,24 @@ It reads `instance-info.txt`, asks you to type the instance id, then terminates
 the instance, waits for it to disappear, deletes the security group after
 retrying while the instance is still attached, and removes the key pair and
 local files.
+
+### Deployment record
+
+The run this repository documents, verified with read only calls before and
+after teardown:
+
+| Item | Value |
+|---|---|
+| Region | `us-east-1`, availability zone `us-east-1c` |
+| Instance | `i-087834f017a31b3ca`, `t2.micro`, Ubuntu 22.04.5 |
+| AMI | `ami-012cadcb0ec2f554f` |
+| Security group | `sg-093b055dd48443620`, 80 from anywhere, 22 from one address |
+| Key pair | `flask-ec2-key`, RSA |
+| Live checks | `/` 200 served by nginx 1.18.0, `/health` 200, `/metrics` 200 |
+| Teardown | `2026-11-27 07:53:42 GMT`, instance terminated by the account owner |
+
+After teardown the account showed no instance, volume, security group, key
+pair or Elastic IP left from this project.
 
 ## Security decisions
 
