@@ -1,0 +1,11 @@
+# SSH private keys
+*.pem
+
+# Generated at deploy time
+instance-info.txt
+
+# Python
+__pycache__/
+venv/
+.venv/
+*.pyc
